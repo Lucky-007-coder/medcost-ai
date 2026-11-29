@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   BookOpen, Activity, ArrowRight, ShieldCheck, Database, 
   Cpu, FileDown, CheckCircle2, Award, Terminal, Code2, 
-  ExternalLink, Layers, GraduationCap, Sparkles, SlidersHorizontal, Calculator 
+  ExternalLink, Layers, Sparkles, SlidersHorizontal, Calculator 
 } from 'lucide-react';
 import { getMetrics } from '../../services/api';
 import CoefficientChart from '../analytics/CoefficientChart';
@@ -89,7 +89,7 @@ export default function AboutUsView({ onNavigate }) {
         <div className="space-y-4 border-b border-[#E5E7EB] dark:border-[#1F2622] pb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-medium tracking-wide uppercase bg-[#E6EFEA] dark:bg-[#080B09] text-[#1B4332] dark:text-[#52B788] border border-[#CBE0D4] dark:border-[#1F2622]">
             <BookOpen className="w-3.5 h-3.5 text-[#52B788]" />
-            <span>Academic Platform Documentation & Team</span>
+            <span>Academic Platform Documentation</span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-[#111827] dark:text-[#FFFFFF]">
@@ -101,114 +101,8 @@ export default function AboutUsView({ onNavigate }) {
           </p>
         </div>
 
-        {/* Research & Engineering Team */}
+        {/* Academic Mission Statement */}
         <section className="space-y-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wide uppercase bg-[#E6EFEA] dark:bg-[#080B09] text-[#1B4332] dark:text-[#52B788] border border-[#CBE0D4] dark:border-[#1F2622]">
-              <GraduationCap className="w-3.5 h-3.5 text-[#52B788]" />
-              <span>Project Collaborators</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111827] dark:text-[#FFFFFF]">
-              Research & Development Team
-            </h2>
-            <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#9CA3AF] max-w-3xl leading-relaxed">
-              MedCost.ai was conceptualized, researched, and engineered by a collaborative undergraduate research team dedicated to advancing algorithmic transparency and closed-form econometric interpretability in health insurance pricing.
-            </p>
-          </div>
-
-          {/* 5-Member Team Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              {
-                name: 'Lucky Gupta',
-                initials: 'LG',
-                role: 'Project Lead & Predictive Modeling',
-                academic: 'BTech Undergraduate (2nd Year)',
-                focus: 'Mathematical formulation of OLS normal equations, zero-leakage feature selection, and closed-form linear decomposition engine.',
-                color: 'from-[#1B4332] to-[#2D6A4F]',
-                badge: 'Lead Investigator'
-              },
-              {
-                name: 'Ahsan Afaque',
-                initials: 'AA',
-                role: 'Healthcare Informatics & Systems Architecture',
-                academic: 'BTech Undergraduate',
-                focus: 'High-throughput Flask REST API architecture, transactional SQLite audit logging, and PDF certification pipelines.',
-                color: 'from-[#133324] to-[#1B4332]',
-                badge: 'Systems Architecture'
-              },
-              {
-                name: 'Koushik Badayakar',
-                initials: 'KB',
-                role: 'Statistical Analysis & Model Benchmarking',
-                academic: 'BTech Undergraduate',
-                focus: '5-fold cross-validation audits, Cook\'s distance residual diagnostics, and multicollinearity (VIF) verification across 100k records.',
-                color: 'from-[#1E3A2F] to-[#2D5A46]',
-                badge: 'Statistical Auditing'
-              },
-              {
-                name: 'Kazi Samiul',
-                initials: 'KS',
-                role: 'Frontend UI/UX & Interaction Engineering',
-                academic: 'BTech Undergraduate',
-                focus: 'Typeform-inspired one-question-per-step clinical intake flow, dark-mode design system, and responsive Recharts visualizations.',
-                color: 'from-[#16382C] to-[#27533E]',
-                badge: 'Interactive UI/UX'
-              },
-              {
-                name: 'Koustav Ghosh',
-                initials: 'KG',
-                role: 'Econometric Validation & Actuarial Research',
-                academic: 'BTech Undergraduate',
-                focus: 'Actuarial risk tiering standards, smoking multiplier verification, and pre-policy clinical covariate audit compliance.',
-                color: 'from-[#1C4533] to-[#2E6B4F]',
-                badge: 'Actuarial Economics'
-              }
-            ].map((member) => (
-              <div 
-                key={member.name}
-                className="bg-white dark:bg-[#0F1412] rounded-3xl border border-[#E5E7EB] dark:border-[#1F2622] p-6 shadow-card hover:border-[#52B788]/60 transition-all flex flex-col justify-between group"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-start justify-between">
-                    {/* Clean Monogram Badge */}
-                    <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-[#1B4332] to-[#2D6A4F] text-[#52B788] ring-2 ring-[#52B788]/60 flex items-center justify-center font-bold text-lg tracking-wider shadow-sm group-hover:ring-[#52B788] transition-all">
-                      {member.initials}
-                    </div>
-                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#E6EFEA] dark:bg-[#133324] text-[#1B4332] dark:text-[#52B788] border border-[#C5DFD3] dark:border-[#23583E] font-medium">
-                      {member.badge}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-bold text-[#111827] dark:text-[#FFFFFF] group-hover:text-[#1B4332] dark:group-hover:text-[#52B788] transition-colors">
-                      {member.name}
-                    </h3>
-                    <p className="text-xs font-semibold text-[#1B4332] dark:text-[#52B788] mt-0.5">
-                      {member.role}
-                    </p>
-                    <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-mono mt-0.5">
-                      {member.academic}
-                    </p>
-                  </div>
-
-                  <p className="text-xs text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed pt-1">
-                    {member.focus}
-                  </p>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-[#E5E7EB] dark:border-[#1F2622] flex items-center justify-between text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#52B788]" />
-                    <span>Verified Contributor</span>
-                  </span>
-                  <span className="font-mono text-[10px] text-[#52B788]">MedCost.ai</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Academic Mission Statement */}
           <div className="bg-white dark:bg-[#0F1412] rounded-3xl border border-[#E5E7EB] dark:border-[#1F2622] p-6 sm:p-8 shadow-card space-y-4">
             <blockquote className="text-sm sm:text-base text-[#4B5563] dark:text-[#F1F5F2]/90 leading-relaxed italic border-l-2 border-[#52B788] pl-4 text-left">
               "In clinical finance and insurance underwriting, opaque black-box machine learning models create unexplainable liabilities. Our collaborative undergraduate research team engineered MedCost.ai to demonstrate that closed-form Ordinary Least Squares regression, coupled with strict pre-policy clinical covariates, provides the mathematical determinism and audited accountability that modern healthcare policy demands."
