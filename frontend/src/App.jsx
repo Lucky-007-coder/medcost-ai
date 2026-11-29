@@ -5,6 +5,7 @@ import Footer from './components/layout/Footer';
 import HeroSection from './components/home/HeroSection';
 import ProblemFraming from './components/home/ProblemFraming';
 import LoginView from './components/auth/LoginView';
+import { TabSkeletonLoader } from './components/common/SkeletonLoaders';
 
 // Lazy-load heavy views (including Recharts) so initial Login & Overview load fast
 const EstimatorView = lazy(() => import('./components/estimator/EstimatorView'));
@@ -49,12 +50,7 @@ class TabErrorBoundary extends Component {
 }
 
 function TabLoader() {
-  return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-3 text-xs font-mono text-[#6B7280] dark:text-[#9CA3AF]">
-      <div className="w-7 h-7 rounded-full border-2 border-[#E5E7EB] dark:border-[#1F2622] border-t-[#1B4332] dark:border-t-[#52B788] animate-spin" />
-      <span>Loading module...</span>
-    </div>
-  );
+  return <TabSkeletonLoader />;
 }
 
 function getInitialTab() {

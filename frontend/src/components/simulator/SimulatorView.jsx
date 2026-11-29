@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import { predictCharges, getHistory, exportPredictionPdf } from '../../services/api';
 import useAnimatedCounter from '../../hooks/useAnimatedCounter';
+import InfoTooltip, { CLINICAL_TOOLTIPS } from '../common/InfoTooltip';
 
 const PRESET_PERSONAS = [
   {
@@ -562,7 +563,10 @@ export default function SimulatorView({ onNavigateToEstimator }) {
             {/* Systolic BP Slider */}
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs">
-                <label className="font-semibold text-[#111827] dark:text-[#FFFFFF]">Systolic Blood Pressure</label>
+                <label className="font-semibold text-[#111827] dark:text-[#FFFFFF] inline-flex items-center">
+                  <span>Systolic Blood Pressure</span>
+                  <InfoTooltip text={CLINICAL_TOOLTIPS.systolic_bp} label="Explain Systolic BP" />
+                </label>
                 <span className="font-numeric font-bold text-xs sm:text-sm text-[#1B4332] dark:text-[#52B788] bg-[#E6EFEA] dark:bg-[#080B09] px-2.5 py-0.5 rounded-md border border-[#CBE0D4] dark:border-[#1F2622]">
                   {simulatedInputs.systolic_bp} mmHg
                 </span>
@@ -586,7 +590,10 @@ export default function SimulatorView({ onNavigateToEstimator }) {
             {/* HbA1c Slider */}
             <div className="space-y-2">
               <div className="flex justify-between items-center text-xs">
-                <label className="font-semibold text-[#111827] dark:text-[#FFFFFF]">Glycated Hemoglobin (HbA1c)</label>
+                <label className="font-semibold text-[#111827] dark:text-[#FFFFFF] inline-flex items-center">
+                  <span>Glycated Hemoglobin (HbA1c)</span>
+                  <InfoTooltip text={CLINICAL_TOOLTIPS.hba1c} label="Explain HbA1c" />
+                </label>
                 <span className="font-numeric font-bold text-xs sm:text-sm text-[#1B4332] dark:text-[#52B788] bg-[#E6EFEA] dark:bg-[#080B09] px-2.5 py-0.5 rounded-md border border-[#CBE0D4] dark:border-[#1F2622]">
                   {simulatedInputs.hba1c.toFixed(1)}%
                 </span>
@@ -611,7 +618,10 @@ export default function SimulatorView({ onNavigateToEstimator }) {
             {/* Deductible & Plan Type */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#111827] dark:text-[#FFFFFF]">Plan Type</label>
+                <label className="text-xs font-semibold text-[#111827] dark:text-[#FFFFFF] inline-flex items-center">
+                  <span>Plan Type</span>
+                  <InfoTooltip text={CLINICAL_TOOLTIPS.plan_type} label="Explain Plan Types" />
+                </label>
                 <select
                   value={simulatedInputs.plan_type}
                   onChange={(e) => handleSelectChange('plan_type', e.target.value)}
@@ -626,7 +636,10 @@ export default function SimulatorView({ onNavigateToEstimator }) {
 
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center text-xs">
-                  <label className="font-semibold text-[#111827] dark:text-[#FFFFFF]">Deductible</label>
+                  <label className="font-semibold text-[#111827] dark:text-[#FFFFFF] inline-flex items-center">
+                    <span>Deductible</span>
+                    <InfoTooltip text={CLINICAL_TOOLTIPS.deductible} label="Explain Deductible" />
+                  </label>
                   <span className="font-numeric font-bold text-xs text-[#1B4332] dark:text-[#52B788]">
                     ${simulatedInputs.deductible.toLocaleString()}
                   </span>

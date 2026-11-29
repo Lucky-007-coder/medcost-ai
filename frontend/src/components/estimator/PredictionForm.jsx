@@ -5,6 +5,7 @@ import {
   ChevronRight, CheckCircle2, FileText, Stethoscope, 
   MapPin, Activity, Calendar, Shield, HeartPulse
 } from 'lucide-react';
+import InfoTooltip, { CLINICAL_TOOLTIPS } from '../common/InfoTooltip';
 
 export default function PredictionForm({ 
   selectedModel, 
@@ -386,7 +387,10 @@ export default function PredictionForm({
               {/* Systolic BP */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-sm sm:text-base text-[#111827] dark:text-[#FFFFFF]">
-                  <label htmlFor="input-bp" className="font-semibold font-sans">Systolic BP (mmHg)</label>
+                  <label htmlFor="input-bp" className="font-semibold font-sans inline-flex items-center">
+                    <span>Systolic BP (mmHg)</span>
+                    <InfoTooltip text={CLINICAL_TOOLTIPS.systolic_bp} label="Explain Systolic BP" />
+                  </label>
                   <span className="font-numeric text-[#1B4332] dark:text-[#52B788] font-bold text-base">{formData.systolic_bp}</span>
                 </div>
                 <input
@@ -405,7 +409,10 @@ export default function PredictionForm({
               {/* HbA1c */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-sm sm:text-base text-[#111827] dark:text-[#FFFFFF]">
-                  <label htmlFor="input-hba1c" className="font-semibold font-sans">HbA1c Level (%)</label>
+                  <label htmlFor="input-hba1c" className="font-semibold font-sans inline-flex items-center">
+                    <span>HbA1c Level (%)</span>
+                    <InfoTooltip text={CLINICAL_TOOLTIPS.hba1c} label="Explain HbA1c" />
+                  </label>
                   <span className="font-numeric text-[#1B4332] dark:text-[#52B788] font-bold text-base">{formData.hba1c}%</span>
                 </div>
                 <input
@@ -482,7 +489,10 @@ export default function PredictionForm({
               {/* Deductible */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-sm sm:text-base text-[#111827] dark:text-[#FFFFFF]">
-                  <label htmlFor="input-deductible" className="font-semibold font-sans">Deductible ($)</label>
+                  <label htmlFor="input-deductible" className="font-semibold font-sans inline-flex items-center">
+                    <span>Deductible ($)</span>
+                    <InfoTooltip text={CLINICAL_TOOLTIPS.deductible} label="Explain Deductible" />
+                  </label>
                   <span className="font-numeric text-[#1B4332] dark:text-[#52B788] font-bold text-base">
                     ${formData.deductible ? Number(formData.deductible).toLocaleString() : '0'}
                   </span>
@@ -506,7 +516,10 @@ export default function PredictionForm({
               {/* Plan Type */}
               <div className="space-y-1.5">
                 <label htmlFor="input-plan" className="block text-sm sm:text-base font-semibold text-[#111827] dark:text-[#FFFFFF] font-sans">
-                  Coverage Plan Type
+                  <span className="inline-flex items-center">
+                    <span>Coverage Plan Type</span>
+                    <InfoTooltip text={CLINICAL_TOOLTIPS.plan_type} label="Explain Plan Types" />
+                  </span>
                 </label>
                 <select
                   id="input-plan"

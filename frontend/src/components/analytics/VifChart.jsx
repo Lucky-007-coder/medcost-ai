@@ -11,6 +11,7 @@ import {
   Cell
 } from 'recharts';
 import { ShieldCheck, Info } from 'lucide-react';
+import InfoTooltip, { CLINICAL_TOOLTIPS } from '../common/InfoTooltip';
 
 export default function VifChart({ metadata }) {
   const [activeModel, setActiveModel] = useState('model_b');
@@ -33,8 +34,9 @@ export default function VifChart({ metadata }) {
               Diagnostic F • Collinearity Audit
             </span>
           </div>
-          <h3 className="font-serif text-2xl font-bold text-[#111827] dark:text-[#FFFFFF]">
-            Variance Inflation Factors (VIF)
+          <h3 className="font-serif text-2xl font-bold text-[#111827] dark:text-[#FFFFFF] flex items-center">
+            <span>Variance Inflation Factors (VIF)</span>
+            <InfoTooltip text={CLINICAL_TOOLTIPS.vif} label="Explain VIF" />
           </h3>
           <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#9CA3AF] mt-1">
             Multicollinearity diagnostic evaluated across all continuous and dummy regressors.

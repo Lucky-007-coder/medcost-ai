@@ -10,6 +10,7 @@ import CoefficientChart from './CoefficientChart';
 import MethodologySection from './MethodologySection';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import useAnimatedCounter from '../../hooks/useAnimatedCounter';
+import { AnalyticsSkeleton } from '../common/SkeletonLoaders';
 
 export default function AnalyticsView() {
   const [loading, setLoading] = useState(true);
@@ -47,20 +48,7 @@ export default function AnalyticsView() {
   }, []);
 
   if (loading && !metrics && !analytics) {
-    return (
-      <div className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 bg-[#FBFBFA] min-h-screen">
-        <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-[#E5E7EB] rounded-lg w-1/3"></div>
-          <div className="h-4 bg-[#E5E7EB] rounded w-1/2"></div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map(i => (
-            <div key={i} className="h-28 bg-white/80 rounded-2xl animate-pulse border border-[#E5E7EB]"></div>
-          ))}
-        </div>
-        <div className="h-96 bg-white/70 rounded-2xl animate-pulse border border-[#E5E7EB]"></div>
-      </div>
-    );
+    return <AnalyticsSkeleton />;
   }
 
   if (error && !metrics && !analytics) {

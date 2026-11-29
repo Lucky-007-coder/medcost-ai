@@ -43,7 +43,44 @@ export default function PredictionResult({ result }) {
   } = result;
 
   // Animated counter for predicted annual cost
-  const animatedCost = useAnimatedCounter(predicted_annual_cost, {
+  const safeAnnualCost = Number.isFinite(Number(predicted_annual_cost)) ? Number(predicted_annual_cost) : 0;
+  const monthlyCost = safeAnnualCost / 12;
+  const COHORT_AVG_COST = 3009;
+  const cohortDiffPct = ((safeAnnualCost - COHORT_AVG_COST) / COHORT_AVG_COST) * 100;
+
+  const getRiskTier = (cost) => {
+    if (cost < 2000) {
+      return {
+        label: 'Low Risk',
+        badgeClass: 'bg-[#52B788]/20 text-[#95D5B2] border-[#52B788]/40',
+        markerColor: 'bg-[#52B788]'
+      };
+    }
+    if (cost < 4000) {
+      return {
+        label: 'Moderate Risk',
+        badgeClass: 'bg-sky-400/20 text-sky-200 border-sky-400/40',
+        markerColor: 'bg-sky-400'
+      };
+    }
+    if (cost < 7000) {
+      return {
+        label: 'Elevated Risk',
+        badgeClass: 'bg-amber-400/20 text-amber-200 border-amber-400/40',
+        markerColor: 'bg-amber-400'
+      };
+    }
+    return {
+      label: 'High Risk',
+      badgeClass: 'bg-rose-400/20 text-rose-200 border-rose-400/40',
+      markerColor: 'bg-rose-400'
+    };
+  };
+
+  const riskTier = getRiskTier(safeAnnualCost);
+  const gaugePercent = Math.min(98, Math.max(2, (safeAnnualCost / 12000) * 100));
+
+  const animatedCost = useAnimatedCounter(safeAnnualCost, {
     duration: 1200,
     decimals: 2,
     prefix: '$'
@@ -198,7 +235,39 @@ export default function PredictionResult({ result }) {
                 </span>
                 <span className="text-sm sm:text-base font-sans font-medium text-[#E6EFEA]/80">USD / Year</span>
               </div>
-              <p className="text-xs sm:text-sm text-[#E6EFEA]/90 mt-1">
+              <div className="mt-2 flex flex-wrap items-center gap-2.5 text-xs">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-numeric font-semibold text-[#E6EFEA]">
+                  ≈ ${monthlyCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / month
+                </span>
+                <span className={`inline-flex items-center px-2.5 py-1 rounded-lg border font-semibold ${riskTier.badgeClass}`}>
+                  {riskTier.label}
+                </span>
+                <span className="text-[#E6EFEA]/80 font-mono text-[11px]">
+                  ({cohortDiffPct >= 0 ? `+${cohortDiffPct.toFixed(0)}%` : `${cohortDiffPct.toFixed(0)}%`} vs. 100k avg)
+                </span>
+              </div>
+
+              {/* Actuarial Risk Gauge Bar */}
+              <div className="mt-4 pt-3 border-t border-white/10 space-y-1.5">
+                <div className="flex justify-between text-[10px] font-mono text-[#E6EFEA]/70 uppercase tracking-wider">
+                  <span>Low (&lt;$2k)</span>
+                  <span>Moderate</span>
+                  <span>Elevated</span>
+                  <span>High ($7k+)</span>
+                </div>
+                <div className="relative h-2 w-full rounded-full overflow-hidden bg-white/10 flex">
+                  <div className="h-full w-[17%] bg-[#52B788]/70" />
+                  <div className="h-full w-[17%] bg-sky-400/70" />
+                  <div className="h-full w-[25%] bg-amber-400/70" />
+                  <div className="h-full w-[41%] bg-rose-400/70" />
+                  <div
+                    className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-md transition-all duration-700 ${riskTier.markerColor}`}
+                    style={{ left: `${gaugePercent}%` }}
+                  />
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#E6EFEA]/90 mt-3">
                 Deterministic inference from closed-form normal equation <span className="font-mono text-white font-bold">β̂ = (XᵀX)⁻¹ Xᵀy</span>.
               </p>
             </div>
