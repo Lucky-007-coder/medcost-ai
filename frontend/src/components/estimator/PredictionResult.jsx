@@ -9,10 +9,12 @@ import {
 } from 'recharts';
 import useAnimatedCounter from '../../hooks/useAnimatedCounter';
 import { exportPredictionPdf } from '../../services/api';
+import { useCurrency } from '../../context/CurrencyContext';
 
 export default function PredictionResult({ result }) {
   const [showFullBreakdown, setShowFullBreakdown] = useState(true);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const { isINR, symbol, convert, formatCurrency, formatSignedCurrency } = useCurrency();
 
   const handleDownloadPdf = async () => {
     if (!result) return;
@@ -80,10 +82,10 @@ export default function PredictionResult({ result }) {
   const riskTier = getRiskTier(safeAnnualCost);
   const gaugePercent = Math.min(98, Math.max(2, (safeAnnualCost / 12000) * 100));
 
-  const animatedCost = useAnimatedCounter(safeAnnualCost, {
+  const animatedCost = useAnimatedCounter(convert(safeAnnualCost), {
     duration: 1200,
     decimals: 2,
-    prefix: '$'
+    prefix: symbol
   });
 
   // Prepare real, calculated pie chart data from positive contributions + positive intercept
@@ -233,11 +235,13 @@ export default function PredictionResult({ result }) {
                 <span className="font-numeric text-4xl sm:text-6xl font-bold text-white tracking-tight">
                   {animatedCost}
                 </span>
-                <span className="text-sm sm:text-base font-sans font-medium text-[#E6EFEA]/80">USD / Year</span>
+                <span className="text-sm sm:text-base font-sans font-medium text-[#E6EFEA]/80">
+                  {isINR ? 'INR / Year' : 'USD / Year'}
+                </span>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2.5 text-xs">
                 <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-numeric font-semibold text-[#E6EFEA]">
-                  ≈ ${monthlyCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / month
+                  ≈ {formatCurrency(monthlyCost)} / month
                 </span>
                 <span className={`inline-flex items-center px-2.5 py-1 rounded-lg border font-semibold ${riskTier.badgeClass}`}>
                   {riskTier.label}
@@ -279,13 +283,13 @@ export default function PredictionResult({ result }) {
               <div className="bg-white/10 rounded-xl p-2.5 border border-white/10">
                 <span className="text-[10px] text-[#E6EFEA]/70 uppercase block font-mono">Base Intercept</span>
                 <span className="font-numeric font-bold text-sm text-white">
-                  +${(intercept_display ?? intercept).toFixed(2)}
+                  {formatSignedCurrency(intercept_display ?? intercept)}
                 </span>
               </div>
               <div className="bg-white/10 rounded-xl p-2.5 border border-white/10">
                 <span className="text-[10px] text-[#E6EFEA]/70 uppercase block font-mono">Net Features</span>
                 <span className="font-numeric font-bold text-sm text-[#52B788]">
-                  +${sum_of_contributions?.toFixed(2)}
+                  {formatSignedCurrency(sum_of_contributions)}
                 </span>
               </div>
               <div className="bg-white/10 rounded-xl p-2.5 border border-white/10">

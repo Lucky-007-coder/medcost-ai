@@ -8,6 +8,7 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid 
 } from 'recharts';
 import { getHistory, downloadPredictionPdf } from '../../services/api';
+import { useCurrency } from '../../context/CurrencyContext';
 
 const FEATURE_METADATA = [
   { key: 'age', label: 'Age', unit: 'yrs' },
@@ -29,6 +30,7 @@ const FEATURE_METADATA = [
 const CARD_COLORS = ['#1B4332', '#2D6A4F', '#52B788', '#C9A66B'];
 
 export default function ComparisonView({ onNavigateToEstimator }) {
+  const { formatCurrency, formatSignedCurrency } = useCurrency();
   const [historyRecords, setHistoryRecords] = useState([]);
   const [selectedRecordIds, setSelectedRecordIds] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -204,7 +206,7 @@ export default function ComparisonView({ onNavigateToEstimator }) {
                         <span className="text-[11px] text-[#4B5563] dark:text-[#9CA3AF]">Age {p.age}, {p.smoker}</span>
                       </div>
                       <span className="text-xs font-numeric font-bold text-[#1B4332] dark:text-[#52B788]">
-                        ${r.predicted_cost?.toLocaleString()}
+                        {formatCurrency(r.predicted_cost)}
                       </span>
                     </div>
                   </div>
@@ -262,7 +264,7 @@ export default function ComparisonView({ onNavigateToEstimator }) {
                     <div>
                       <p className="text-xs text-[#4B5563] dark:text-[#9CA3AF]">Predicted Cost</p>
                       <div className="font-serif text-2xl sm:text-3xl font-bold text-[#111827] dark:text-[#FFFFFF] mt-0.5">
-                        ${r.predicted_cost?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        {formatCurrency(r.predicted_cost)}
                       </div>
                     </div>
 
@@ -270,7 +272,7 @@ export default function ComparisonView({ onNavigateToEstimator }) {
                     {!isBaseline && (
                       <div className="flex items-center space-x-1.5 text-xs">
                         <span className={`font-semibold ${diffVsBase > 0 ? 'text-[#D98C72] dark:text-[#E29578]' : 'text-[#2D6A4F] dark:text-[#52B788]'}`}>
-                          {diffVsBase >= 0 ? `+$${diffVsBase.toFixed(2)}` : `-$${Math.abs(diffVsBase).toFixed(2)}`}
+                          {formatSignedCurrency(diffVsBase)}
                         </span>
                         <span className={`text-[11px] px-1.5 py-0.2 rounded font-semibold ${
                           diffVsBase > 0 ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'

@@ -11,6 +11,7 @@ import {
 import { predictCharges, getHistory, exportPredictionPdf } from '../../services/api';
 import useAnimatedCounter from '../../hooks/useAnimatedCounter';
 import InfoTooltip, { CLINICAL_TOOLTIPS } from '../common/InfoTooltip';
+import { useCurrency } from '../../context/CurrencyContext';
 
 const PRESET_PERSONAS = [
   {
@@ -82,6 +83,7 @@ const PRESET_PERSONAS = [
 ];
 
 export default function SimulatorView({ onNavigateToEstimator }) {
+  const { symbol, convert, formatCurrency } = useCurrency();
   // Original Baseline Profile
   const [baselineInputs, setBaselineInputs] = useState(PRESET_PERSONAS[1].data);
   const [originalResult, setOriginalResult] = useState(null);
@@ -246,8 +248,8 @@ export default function SimulatorView({ onNavigateToEstimator }) {
   const deltaPercent = originalCost > 0 ? (deltaDollars / originalCost) * 100 : 0;
 
   // Smooth Animated Counters for Live Output & Delta
-  const animatedSimulatedCost = useAnimatedCounter(simulatedCost, { duration: 380, decimals: 2, prefix: '$' });
-  const animatedDeltaDollars = useAnimatedCounter(Math.abs(deltaDollars), { duration: 380, decimals: 2, prefix: '$' });
+  const animatedSimulatedCost = useAnimatedCounter(convert(simulatedCost), { duration: 380, decimals: 2, prefix: symbol });
+  const animatedDeltaDollars = useAnimatedCounter(convert(Math.abs(deltaDollars)), { duration: 380, decimals: 2, prefix: symbol });
 
   // Differences Detection
   const modifiedFields = useMemo(() => {
@@ -750,7 +752,7 @@ export default function SimulatorView({ onNavigateToEstimator }) {
               <div className="mt-2 flex items-center justify-between text-xs text-[#6B7280] dark:text-[#9CA3AF] pt-2 border-t border-[#E5E7EB] dark:border-[#1F2622]">
                 <span>Baseline Reference:</span>
                 <span className="font-numeric font-semibold text-[#111827] dark:text-[#FFFFFF]">
-                  ${originalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / yr
+                  {formatCurrency(originalCost)} / yr
                 </span>
               </div>
             </div>
@@ -798,7 +800,7 @@ export default function SimulatorView({ onNavigateToEstimator }) {
                     ? 'text-rose-600 dark:text-[#E29578]' 
                     : 'text-[#111827] dark:text-[#FFFFFF]'
                 }`}>
-                  {deltaDollars > 0 ? `+${animatedDeltaDollars}` : deltaDollars < 0 ? `-${animatedDeltaDollars}` : '$0.00'}
+                  {deltaDollars > 0 ? `+${animatedDeltaDollars}` : deltaDollars < 0 ? `-${animatedDeltaDollars}` : `${symbol}0.00`}
                 </span>
                 <span className="text-xs text-[#6B7280] dark:text-[#9CA3AF] font-sans">
                   {deltaDollars < 0 ? 'projected annual savings' : deltaDollars > 0 ? 'additional expected cost' : 'no variance'}
@@ -958,7 +960,7 @@ export default function SimulatorView({ onNavigateToEstimator }) {
                 <Minus className="w-3.5 h-3.5" />
               )}
               <span>
-                {deltaDollars > 0 ? `+${animatedDeltaDollars}` : deltaDollars < 0 ? `-${animatedDeltaDollars}` : '$0.00'}
+                {deltaDollars > 0 ? `+${animatedDeltaDollars}` : deltaDollars < 0 ? `-${animatedDeltaDollars}` : `${symbol}0.00`}
               </span>
               <span className="text-[10px] font-mono opacity-80">
                 ({deltaPercent >= 0 ? `+${deltaPercent.toFixed(1)}%` : `${deltaPercent.toFixed(1)}%`})

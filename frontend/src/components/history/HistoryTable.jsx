@@ -1,5 +1,6 @@
 import React from 'react';
 import { Eye, Trash2, ChevronLeft, ChevronRight, FileSpreadsheet, ArrowRight } from 'lucide-react';
+import { useCurrency } from '../../context/CurrencyContext';
 
 export default function HistoryTable({
   records,
@@ -12,6 +13,7 @@ export default function HistoryTable({
   onDeleteRequest,
   onNavigateToEstimator
 }) {
+  const { formatCurrency } = useCurrency();
   const totalPages = Math.ceil(totalRecords / limit) || 1;
 
   // Format timestamp helper
@@ -134,7 +136,7 @@ export default function HistoryTable({
                       </span>
                     </td>
                     <td className="py-3.5 px-4 text-right font-numeric font-bold text-base text-[#1B4332] dark:text-[#52B788]">
-                      ${record.predicted_cost?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      {formatCurrency(record.predicted_cost)}
                     </td>
                     <td className="py-3.5 px-4 text-center whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center justify-center gap-1.5">
@@ -213,7 +215,7 @@ export default function HistoryTable({
                 <div>
                   <span className="text-[10px] text-[#4B5563] dark:text-[#9CA3AF] uppercase block font-mono">Estimated Cost</span>
                   <span className="font-numeric text-lg font-bold text-[#1B4332] dark:text-[#52B788]">
-                    ${record.predicted_cost?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    {formatCurrency(record.predicted_cost)}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

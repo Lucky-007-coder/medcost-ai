@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { getHistory, downloadPredictionPdf } from '../../services/api';
 import { useUser } from '../../context/UserContext';
+import { useCurrency, USD_TO_INR_RATE } from '../../context/CurrencyContext';
 
 export function ProfileModal({ isOpen, onClose }) {
   const { user } = useUser();
@@ -83,6 +84,7 @@ export function ProfileModal({ isOpen, onClose }) {
 }
 
 export function SettingsModal({ isOpen, onClose }) {
+  const { currency, setCurrency } = useCurrency();
   if (!isOpen) return null;
 
   return (
@@ -107,6 +109,42 @@ export function SettingsModal({ isOpen, onClose }) {
         </div>
 
         <div className="space-y-3 text-xs">
+          {/* Display Currency Toggle */}
+          <div className="p-3.5 bg-[#E6EFEA]/60 dark:bg-[#080B09] border border-[#CBE0D4] dark:border-[#1F2622] rounded-xl space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <strong className="block text-[#111827] dark:text-[#FFFFFF] font-semibold">Display Currency</strong>
+                <span className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                  Switch between US Dollars ($) and Indian Rupees (₹) • 1 USD = ₹{USD_TO_INR_RATE}
+                </span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 bg-white dark:bg-[#0F1412] p-1 rounded-xl border border-[#E5E7EB] dark:border-[#1F2622]">
+              <button
+                type="button"
+                onClick={() => setCurrency('USD')}
+                className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  currency === 'USD'
+                    ? 'bg-[#1B4332] dark:bg-[#52B788] text-white dark:text-[#000000] shadow-xs'
+                    : 'text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-[#FFFFFF]'
+                }`}
+              >
+                $ USD (Dollar)
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrency('INR')}
+                className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  currency === 'INR'
+                    ? 'bg-[#1B4332] dark:bg-[#52B788] text-white dark:text-[#000000] shadow-xs'
+                    : 'text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-[#FFFFFF]'
+                }`}
+              >
+                ₹ INR (Rupees)
+              </button>
+            </div>
+          </div>
+
           <div className="p-3.5 bg-[#F4F5F0] dark:bg-[#0A0D0B] border border-[#E5E7EB] dark:border-[#1F2622] rounded-xl flex items-center justify-between">
             <div>
               <strong className="block text-[#111827] dark:text-[#FFFFFF] font-semibold">Prediction Algorithm</strong>
