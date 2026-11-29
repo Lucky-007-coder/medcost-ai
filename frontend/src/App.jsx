@@ -6,6 +6,7 @@ import HeroSection from './components/home/HeroSection';
 import ProblemFraming from './components/home/ProblemFraming';
 import LoginView from './components/auth/LoginView';
 import { TabSkeletonLoader } from './components/common/SkeletonLoaders';
+import BackToTopButton from './components/common/BackToTopButton';
 
 // Lazy-load heavy views (including Recharts) so initial Login & Overview load fast
 const EstimatorView = lazy(() => import('./components/estimator/EstimatorView'));
@@ -173,6 +174,9 @@ export default function App() {
 
       {/* Clinical Footer */}
       <Footer />
+
+      {/* Floating Back to Top Button */}
+      <BackToTopButton activeTab={activeTab} />
     </div>
   );
 }

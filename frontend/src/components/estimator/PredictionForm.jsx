@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Calculator, RotateCcw, AlertTriangle, Sparkles, 
   ChevronRight, CheckCircle2, FileText, Stethoscope, 
-  MapPin, Activity, Calendar, Shield, HeartPulse
+  MapPin, Activity, Calendar, Shield, HeartPulse, Scale
 } from 'lucide-react';
 import InfoTooltip, { CLINICAL_TOOLTIPS } from '../common/InfoTooltip';
 
@@ -16,6 +16,21 @@ export default function PredictionForm({
   validationErrors 
 }) {
   const isModelB = selectedModel === 'model_b';
+  const [showBmiCalc, setShowBmiCalc] = useState(false);
+  const [heightCm, setHeightCm] = useState(170);
+  const [weightKg, setWeightKg] = useState(72);
+
+  const handleHeightWeightChange = (newH, newW) => {
+    const h = Number(newH);
+    const w = Number(newW);
+    setHeightCm(newH);
+    setWeightKg(newW);
+    if (h > 50 && w > 10) {
+      const hM = h / 100;
+      const computed = Math.min(60, Math.max(10, parseFloat((w / (hM * hM)).toFixed(1))));
+      setFormData((prev) => ({ ...prev, bmi: computed }));
+    }
+  };
 
   const handleChange = (field, value) => {
     setFormData((prev) => ({
@@ -252,7 +267,50 @@ export default function PredictionForm({
               className="w-full px-4 py-2.5 rounded-xl bg-[#FBFBFA] dark:bg-[#080B09] border border-[#E5E7EB] dark:border-[#1F2622] text-[#111827] dark:text-[#FFFFFF] text-sm sm:text-base focus:bg-white dark:focus:bg-[#0F1412] focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20 dark:focus:ring-[#52B788]/20 focus:border-[#1B4332] dark:focus:border-[#52B788] transition-all"
               required
             />
-            <p className="text-[12px] text-[#4B5563] dark:text-[#9CA3AF]">Normal: 18.5–24.9 | Sample mean: 27.0</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[12px] text-[#4B5563] dark:text-[#9CA3AF]">Normal: 18.5–24.9 | Sample mean: 27.0</p>
+              <button
+                type="button"
+                onClick={() => setShowBmiCalc((prev) => !prev)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B4332] dark:text-[#52B788] hover:underline cursor-pointer"
+              >
+                <Scale className="w-3 h-3" />
+                <span>{showBmiCalc ? 'Hide BMI Calculator' : 'Calculate from Height & Weight'}</span>
+              </button>
+            </div>
+
+            {showBmiCalc && (
+              <div className="mt-2 p-3 rounded-xl bg-[#E6EFEA]/50 dark:bg-[#080B09] border border-[#CBE0D4] dark:border-[#1F2622] grid grid-cols-2 gap-3 animate-in fade-in duration-150">
+                <div>
+                  <label htmlFor="bmi-calc-height" className="block text-[11px] font-medium text-[#4B5563] dark:text-[#9CA3AF] mb-1">
+                    Height (cm)
+                  </label>
+                  <input
+                    id="bmi-calc-height"
+                    type="number"
+                    min="100"
+                    max="230"
+                    value={heightCm}
+                    onChange={(e) => handleHeightWeightChange(e.target.value, weightKg)}
+                    className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#0F1412] border border-[#E5E7EB] dark:border-[#1F2622] text-xs text-[#111827] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#52B788]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="bmi-calc-weight" className="block text-[11px] font-medium text-[#4B5563] dark:text-[#9CA3AF] mb-1">
+                    Weight (kg)
+                  </label>
+                  <input
+                    id="bmi-calc-weight"
+                    type="number"
+                    min="25"
+                    max="250"
+                    value={weightKg}
+                    onChange={(e) => handleHeightWeightChange(heightCm, e.target.value)}
+                    className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#0F1412] border border-[#E5E7EB] dark:border-[#1F2622] text-xs text-[#111827] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#52B788]"
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Dependents */}

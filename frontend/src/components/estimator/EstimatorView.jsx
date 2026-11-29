@@ -11,6 +11,7 @@ export default function EstimatorView({ intakeData }) {
   const [validationErrors, setValidationErrors] = useState([]);
   const [serverError, setServerError] = useState(null);
   const [predictionResult, setPredictionResult] = useState(null);
+  const [justPredicted, setJustPredicted] = useState(false);
   
   const resultRef = useRef(null);
 
@@ -82,6 +83,8 @@ export default function EstimatorView({ intakeData }) {
 
       const response = await predictCharges(payload);
       setPredictionResult(response);
+      setJustPredicted(true);
+      setTimeout(() => setJustPredicted(false), 1400);
 
       // Smooth scroll to result
       setTimeout(() => {
@@ -209,9 +212,11 @@ export default function EstimatorView({ intakeData }) {
         </div>
 
         {/* 3. Prediction Result Section */}
-        <div ref={resultRef}>
+        <div ref={resultRef} className="scroll-mt-20">
           {predictionResult && (
-            <div className="space-y-4 pt-8">
+            <div className={`space-y-4 pt-8 rounded-3xl transition-all duration-500 ${
+              justPredicted ? 'ring-2 ring-[#52B788]/70 ring-offset-4 ring-offset-[#FBFBFA] dark:ring-offset-[#000000]' : ''
+            }`}>
               <span className="text-xs font-numeric font-semibold text-[#1B4332] dark:text-[#52B788] uppercase tracking-wider block">
                 Step 3 • OLS Mathematical Decomposition & Results
               </span>

@@ -64,15 +64,15 @@ export default function Footer() {
 
           {/* Academic Viva Compliance */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#111827] font-numeric">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#111827] dark:text-[#FFFFFF] font-numeric">
               Academic Viva Defense
             </h4>
-            <div className="p-4 rounded-xl bg-white border border-[#E5E7EB] shadow-xs text-xs space-y-2">
-              <div className="flex items-center space-x-1.5 font-semibold text-[#1B4332]">
-                <Shield className="w-4 h-4 text-[#1B4332] flex-shrink-0" />
+            <div className="p-4 rounded-xl bg-white dark:bg-[#0F1412] border border-[#E5E7EB] dark:border-[#1F2622] shadow-xs text-xs space-y-2 transition-colors">
+              <div className="flex items-center space-x-1.5 font-semibold text-[#1B4332] dark:text-[#52B788]">
+                <Shield className="w-4 h-4 text-[#1B4332] dark:text-[#52B788] flex-shrink-0" />
                 <span>Association vs. Causation</span>
               </div>
-              <p className="text-[12px] leading-relaxed text-[#4B5563]">
+              <p className="text-[12px] leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
                 Calculated OLS partial derivatives reflect statistical correlations within the 100,000 observational records, not guaranteed individual medical etiology or biological causation.
               </p>
             </div>
@@ -80,7 +80,7 @@ export default function Footer() {
 
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[#E5E7EB] flex flex-col sm:flex-row justify-between items-center text-xs text-[#4B5563] gap-3">
+        <div className="mt-12 pt-8 border-t border-[#E5E7EB] dark:border-[#1F2622] flex flex-col sm:flex-row justify-between items-center text-xs text-[#4B5563] dark:text-[#9CA3AF] gap-3">
           <p>Machine Learning & Actuarial Health Informatics.</p>
           <p className="font-mono text-[11px]">Strict OLS Linear Architecture • Seed 42 80/20 Holdout Partition</p>
         </div>
