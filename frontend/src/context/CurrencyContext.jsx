@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export const USD_TO_INR_RATE = 84;
+export const USD_TO_INR_RATE = 92.99;
 
 const CurrencyContext = createContext({
   currency: 'USD',
