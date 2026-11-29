@@ -13,9 +13,6 @@ export default function Footer() {
               <span className="font-serif text-2xl font-bold tracking-tight text-[#111827] dark:text-[#FFFFFF]">
                 MedCost<span className="text-[#1B4332] dark:text-[#52B788] italic">.ai</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase bg-[#E6EFEA] dark:bg-[#000000] text-[#1B4332] dark:text-[#52B788] border border-[#CBE0D4] dark:border-[#1F2622]">
-                Major Project
-              </span>
             </div>
             <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed max-w-xl">
               An actuarial healthcare analytics platform built for university major project evaluation. 
