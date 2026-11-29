@@ -81,7 +81,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-[#E5E7EB] flex flex-col sm:flex-row justify-between items-center text-xs text-[#4B5563] gap-3">
-          <p>© 2026 B.Tech Major Project in Machine Learning & Actuarial Health Informatics.</p>
+          <p>Machine Learning & Actuarial Health Informatics.</p>
           <p className="font-mono text-[11px]">Strict OLS Linear Architecture • Seed 42 80/20 Holdout Partition</p>
         </div>
       </div>
