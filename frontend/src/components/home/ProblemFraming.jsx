@@ -347,37 +347,9 @@ export default function ProblemFraming({ onNavigate }) {
         </div>
       </section>
 
-      {/* 4. Dataset Overview & Leakage Prevention Audit */}
+      {/* 4. Fixed Reference Baselines */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          <div className="lg:col-span-7 space-y-6">
-            <span className="text-xs font-numeric font-semibold text-[#1B4332] dark:text-[#52B788] uppercase tracking-wider">
-              Data Integrity & Leakage Prevention
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#111827] dark:text-[#FFFFFF]">
-              10 Post-Policy Variables Systematically Excluded.
-            </h2>
-            <p className="text-base sm:text-lg text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed font-sans">
-              Many academic papers mistakenly inflate R² by incorporating post-incident target-derived features. 
-              Our rigorous data audit identified and expunged 10 variables that would invalidate real-world prediction at policy inception.
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono">
-              {[
-                'annual_premium', 'monthly_premium', 'claims_count',
-                'avg_claim_amount', 'total_claims_paid', 'risk_score',
-                'is_high_risk', 'had_major_procedure', 'proc_*_counts'
-              ].map((f, i) => (
-                <div key={i} className="p-3 rounded-xl bg-white dark:bg-[#080B09] border border-rose-200 dark:border-rose-900/50 text-rose-800 dark:text-rose-300 flex items-center space-x-2 shadow-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                  <span className="truncate font-medium">{f}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 bg-white dark:bg-[#0F1412] rounded-3xl p-8 border border-[#E5E7EB] dark:border-[#1F2622] shadow-card space-y-4">
+        <div className="bg-white dark:bg-[#0F1412] rounded-3xl p-8 border border-[#E5E7EB] dark:border-[#1F2622] shadow-card space-y-4">
             <h3 className="font-serif text-xl font-bold text-[#111827] dark:text-[#FFFFFF]">
               Fixed Reference Baselines (β = $0.00)
             </h3>
@@ -402,8 +374,6 @@ export default function ProblemFraming({ onNavigate }) {
                 <span className="font-bold text-[#1B4332] dark:text-[#52B788] bg-[#E6EFEA] dark:bg-[#000000] px-2 py-0.5 rounded border border-transparent dark:border-[#1F2622]">HMO</span>
               </div>
             </div>
-          </div>
-
         </div>
       </section>
 
